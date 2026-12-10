@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>replicheck: do an analysis loop's findings replicate?</title>
+<style>
+body { font: 16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; color: #1d1d1f; max-width: 920px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.7rem; margin-bottom: .2rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+.sub { color: #555; margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1.4rem 0; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: .8rem 1rem; }
+.card b { display: block; font-size: 1.6rem; }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0; font-size: .92rem; }
+th, td { border-bottom: 1px solid #e3e3e3; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+th { background: #f6f6f6; }
+.note { color: #555; font-size: .9rem; }
+code { background: #f3f3f3; padding: 0 .25rem; border-radius: 4px; }
+</style></head><body>
+<h1>Do an analysis loop's findings replicate?</h1>
+<p class="sub">A small automated explorer tested gene mutations against clinical traits in TCGA breast cancer
+(1,066 patients), followed up its leads in subgroups, and then every finding was re-tested in
+METABRIC (2,433 patients). Real public data from cBioPortal. Run 2026-12-09.</p>
+
+<div class="cards">
+<div class="card"><b>815</b>tests the loop ran (43 genes &times; 9 outcomes, then follow-ups)</div>
+<div class="card"><b>197</b>"findings" at p &lt; 0.05</div>
+<div class="card"><b>46</b>findings per run on shuffled data, where every finding is false (mean of 200 runs)</div>
+<div class="card"><b>47%</b>of p &lt; 0.05 findings replicated in METABRIC</div>
+</div>
+
+<h2>1. Three ways to decide what counts as a finding</h2>
+<table><thead><tr><th>Rule</th><th>Findings (real data)</th><th>Findings per shuffled run (all false)</th><th>Replicated in METABRIC</th><th>Shuffled-data findings that 'replicated'</th></tr></thead><tbody><tr><td>Every test at p &lt; 0.05</td><td>197</td><td>45.8</td><td>93 of 197 (47%)</td><td>878 of 9092 (10%)</td></tr><tr><td>FDR on the first scan only, follow-ups at p &lt; 0.05</td><td>158</td><td>30.6</td><td>76 of 158 (48%)</td><td>498 of 6063 (8%)</td></tr><tr><td>FDR across every test the loop ran</td><td>77</td><td>0.8</td><td>58 of 77 (75%)</td><td>17 of 166 (10%)</td></tr></tbody></table>
+<p class="note">FDR = Benjamini-Hochberg false discovery rate correction at q = 0.05. Replicated = p &lt; 0.05 in METABRIC with the same direction of effect.
+Shuffled runs: the clinical records were shuffled across TCGA patients, which breaks every real gene-trait link but keeps everything else.</p>
+
+<h2>2. Survival findings rarely replicate</h2>
+<table><thead><tr><th>Outcome type</th><th>Findings at p &lt; 0.05</th><th>Per shuffled run</th><th>Replicated</th></tr></thead><tbody><tr><td>Breast cancer subtype</td><td>141</td><td>17.1</td><td>79 of 141 (56%)</td></tr><tr><td>Age, nodes, size, stage</td><td>38</td><td>20.0</td><td>13 of 38 (34%)</td></tr><tr><td>Overall survival</td><td>18</td><td>8.7</td><td>1 of 18 (6%)</td></tr></tbody></table>
+<p>Subtype findings are mostly known biology (TP53 with basal tumors, PIK3CA and CDH1 with luminal A) and replicate well.
+Survival findings are a different story. Every survival finding the loop made at p &lt; 0.05:</p>
+<table><thead><tr><th>Gene</th><th>Subgroup</th><th>Claim</th><th>TCGA p</th><th>METABRIC p</th><th>Replicated</th></tr></thead><tbody><tr><td>ERBB2</td><td>node negative</td><td>risk of death higher when mutated</td><td>9.6e-05</td><td>0.23</td><td>no</td></tr><tr><td>COL12A1</td><td>node positive</td><td>risk of death higher when mutated</td><td>1.4e-03</td><td>0.16</td><td>no</td></tr><tr><td>ERBB2</td><td>luminal a</td><td>risk of death higher when mutated</td><td>2.8e-03</td><td>0.035</td><td>yes</td></tr><tr><td>PDE4DIP</td><td>50 and over</td><td>risk of death higher when mutated</td><td>3.5e-03</td><td>0.29</td><td>no</td></tr><tr><td>PDE4DIP</td><td>all</td><td>risk of death higher when mutated</td><td>7.1e-03</td><td>0.46</td><td>no</td></tr><tr><td>ERBB2</td><td>all</td><td>risk of death higher when mutated</td><td>1.7e-02</td><td>0.097</td><td>no</td></tr><tr><td>ERBB2</td><td>under 50</td><td>risk of death higher when mutated</td><td>1.8e-02</td><td>0.79</td><td>no</td></tr><tr><td>LAMA2</td><td>luminal a</td><td>risk of death higher when mutated</td><td>1.8e-02</td><td>0.13</td><td>no</td></tr><tr><td>KMT2C</td><td>all</td><td>risk of death higher when mutated</td><td>1.9e-02</td><td>0.3</td><td>no</td></tr><tr><td>KMT2C</td><td>luminal a</td><td>risk of death higher when mutated</td><td>2.6e-02</td><td>0.54</td><td>no</td></tr><tr><td>COL12A1</td><td>her2 enriched</td><td>risk of death higher when mutated</td><td>2.9e-02</td><td>0.7</td><td>no</td></tr><tr><td>COL12A1</td><td>all</td><td>risk of death higher when mutated</td><td>3.7e-02</td><td>0.52</td><td>no</td></tr><tr><td>AKT1</td><td>all</td><td>risk of death lower when mutated</td><td>4.0e-02</td><td>0.62</td><td>no</td></tr><tr><td>KMT2C</td><td>node positive</td><td>risk of death higher when mutated</td><td>4.0e-02</td><td>0.56</td><td>no</td></tr><tr><td>PDE4DIP</td><td>her2 enriched</td><td>risk of death higher when mutated</td><td>4.6e-02</td><td>0.43</td><td>no</td></tr><tr><td>RYR2</td><td>node positive</td><td>risk of death lower when mutated</td><td>4.7e-02</td><td>0.37</td><td>no</td></tr><tr><td>AKT1</td><td>50 and over</td><td>risk of death lower when mutated</td><td>4.8e-02</td><td>0.5</td><td>no</td></tr><tr><td>LAMA2</td><td>all</td><td>risk of death higher when mutated</td><td>4.8e-02</td><td>0.05</td><td>no</td></tr></tbody></table>
+
+<h2>3. Follow-ups multiply findings</h2>
+<table><thead><tr><th>Round</th><th>Tests</th><th>Findings at p &lt; 0.05</th><th>Per shuffled run</th><th>Replicated</th></tr></thead><tbody><tr><td>Round 1: first scan, everyone</td><td>387</td><td>59</td><td>15.2</td><td>32 of 59 (54%)</td></tr><tr><td>Round 2: subgroup follow-ups</td><td>428</td><td>138</td><td>30.5</td><td>61 of 138 (44%)</td></tr></tbody></table>
+<p class="note">Correcting only the first scan still leaves every follow-up judged at p &lt; 0.05, which is why the middle rule above still makes about
+31 findings per shuffled run.</p>
+
+<h2>4. Why correction is not enough on shuffled data</h2>
+<p>With FDR correction across every test, shuffled runs should almost never produce a finding (about 5% of runs at most).
+Here 39% of shuffled runs still made at least one, and
+136 of 169 of those false findings were survival claims.
+A check of p-values from 50 more shuffled runs shows two causes:</p>
+<table><thead><tr><th>Tests on shuffled data</th><th>Tests</th><th>p &lt; 0.05 (expect 5%)</th><th>p &lt; 0.01 (expect 1%)</th><th>p &lt; 0.001 (expect 0.1%)</th></tr></thead><tbody><tr><td>Round 1, yes/no traits (Fisher)</td><td>17200</td><td>4.0%</td><td>0.8%</td><td>0.09%</td></tr><tr><td>Round 1, survival (log-rank)</td><td>2150</td><td>5.1%</td><td>1.4%</td><td>0.33%</td></tr><tr><td>Round 2, yes/no traits (Fisher)</td><td>6643</td><td>19.1%</td><td>4.6%</td><td>0.59%</td></tr><tr><td>Round 2, survival (log-rank)</td><td>1387</td><td>22.7%</td><td>11.6%</td><td>3.82%</td></tr></tbody></table>
+<ul>
+<li><b>Follow-ups lean small even on noise.</b> The loop only digs into a subgroup after the first scan already looked promising, so the subgroup tests share the same lucky patients.</li>
+<li><b>The survival test's tail is too optimistic here.</b> TCGA has short follow-up and few deaths, and most genes are mutated in only a few dozen patients. The standard log-rank p-value assumes large groups, so very small p-values show up more often than they should.</li>
+</ul>
+
+<h2>5. Strong findings that did not replicate</h2>
+<table><thead><tr><th>Gene</th><th>Subgroup</th><th>Claim</th><th>TCGA p</th><th>METABRIC p</th><th>Replicated</th></tr></thead><tbody><tr><td>CDH1</td><td>under 50</td><td>share luminal a higher when mutated</td><td>1.7e-05</td><td>0.15</td><td>no</td></tr><tr><td>CDH1</td><td>all</td><td>share luminal b lower when mutated</td><td>3.9e-05</td><td>0.57</td><td>no</td></tr><tr><td>CDH1</td><td>luminal a</td><td>share tumor over 2cm higher when mutated</td><td>5.7e-05</td><td>0.64</td><td>no</td></tr><tr><td>GATA3</td><td>all</td><td>share under 50 higher when mutated</td><td>7.7e-05</td><td>0.88</td><td>no</td></tr><tr><td>ERBB2</td><td>node negative</td><td>risk of death higher when mutated</td><td>9.6e-05</td><td>0.23</td><td>no</td></tr><tr><td>GATA3</td><td>all</td><td>share luminal b higher when mutated</td><td>2.4e-04</td><td>0.16</td><td>no</td></tr><tr><td>MAP3K1</td><td>under 50</td><td>share luminal a higher when mutated</td><td>3.0e-04</td><td>0.57</td><td>no</td></tr><tr><td>GATA3</td><td>50 and over</td><td>share luminal b higher when mutated</td><td>3.8e-04</td><td>0.42</td><td>no</td></tr><tr><td>CDH1</td><td>50 and over</td><td>share luminal b lower when mutated</td><td>4.1e-04</td><td>0.92</td><td>no</td></tr><tr><td>GATA3</td><td>node negative</td><td>share luminal b higher when mutated</td><td>7.4e-04</td><td>0.34</td><td>no</td></tr><tr><td>AKAP9</td><td>node positive</td><td>share luminal b higher when mutated</td><td>1.3e-03</td><td>0.62</td><td>no</td></tr><tr><td>AHNAK2</td><td>all</td><td>share tumor over 2cm higher when mutated</td><td>1.3e-03</td><td>0.91</td><td>no</td></tr></tbody></table>
+
+<h2>6. The other direction</h2>
+<p>Same loop, discovering in METABRIC and replicating in TCGA (smaller, so less power to replicate):</p>
+<table><thead><tr><th>Rule</th><th>Findings</th><th>Replicated in TCGA</th></tr></thead><tbody><tr><td>Every test at p &lt; 0.05</td><td>279</td><td>92 of 277 (33%)</td></tr><tr><td>FDR on the first scan only, follow-ups at p &lt; 0.05</td><td>231</td><td>78 of 229 (34%)</td></tr><tr><td>FDR across every test the loop ran</td><td>139</td><td>64 of 138 (46%)</td></tr></tbody></table>
+
+<h2>Limitations</h2>
+<ul>
+<li>The explorer is a fixed set of rules, not a language model. It copies the shape of an automated loop (scan, then chase leads in subgroups), not any specific system.</li>
+<li>Replication is a strict test, not ground truth. TCGA and METABRIC differ: whole-exome vs a 173-gene panel, follow-up length (survival was cut at 10 years in both), and how stage, nodes and tumor size were recorded.</li>
+<li>Shuffled-data findings can still "replicate" by luck when the gene has a real link in METABRIC and the random direction happens to match. That is why the false replication rate is above 2.5%.</li>
+<li>Only genes mutated in at least 2% of patients in both cohorts (43 genes), and 9 outcomes.</li>
+</ul>
+<p class="note">Code and data steps: <code>scripts/fetch_data.py</code>, <code>scripts/run.py</code>, <code>scripts/calibration.py</code>, <code>scripts/report.py</code>. Full run took 424 seconds on a laptop.
+Data: cBioPortal, TCGA breast cancer, PanCancer Atlas (cBioPortal brca_tcga_pan_can_atlas_2018); METABRIC (cBioPortal brca_metabric). No patient-level data is stored on this page.</p>
+</body></html>
