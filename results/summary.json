@@ -1,0 +1,394 @@
+{
+  "run_date": "2026-12-09",
+  "runtime_seconds": 424.4,
+  "python": "3.10.11",
+  "data": {
+    "discovery": "TCGA breast cancer, PanCancer Atlas (cBioPortal brca_tcga_pan_can_atlas_2018)",
+    "replication": "METABRIC (cBioPortal brca_metabric)",
+    "tcga_patients": 1066,
+    "metabric_patients": 2433,
+    "genes": [
+      "AHNAK",
+      "AHNAK2",
+      "AKAP9",
+      "AKT1",
+      "ARID1A",
+      "BIRC6",
+      "CBFB",
+      "CDH1",
+      "COL12A1",
+      "CTCF",
+      "DNAH11",
+      "DNAH2",
+      "DNAH5",
+      "ERBB2",
+      "GATA3",
+      "HERC2",
+      "KMT2C",
+      "KMT2D",
+      "LAMA2",
+      "MAP2K4",
+      "MAP3K1",
+      "MUC16",
+      "MYH9",
+      "NCOR1",
+      "NF1",
+      "PDE4DIP",
+      "PIK3CA",
+      "PIK3R1",
+      "PTEN",
+      "PTPRD",
+      "RB1",
+      "RUNX1",
+      "RYR2",
+      "SETD2",
+      "SYNE1",
+      "TAF1",
+      "TBX3",
+      "TG",
+      "TP53",
+      "UBR5",
+      "USH2A",
+      "USP9X",
+      "UTRN"
+    ],
+    "n_genes": 43,
+    "outcomes": [
+      "basal",
+      "luminal_a",
+      "luminal_b",
+      "her2_enriched",
+      "under_50",
+      "node_positive",
+      "tumor_over_2cm",
+      "stage_3_or_4",
+      "survival"
+    ],
+    "lead_p": 0.1,
+    "fdr_q": 0.05
+  },
+  "tcga_to_metabric": {
+    "tests_run": 815,
+    "tests_by_round": {
+      "1": 387,
+      "2": 428
+    },
+    "naive": {
+      "findings": 197,
+      "testable_in_replication": 197,
+      "replicated": 93,
+      "replication_rate": 0.4721,
+      "by_round": {
+        "1": {
+          "findings": 59,
+          "testable": 59,
+          "replicated": 32
+        },
+        "2": {
+          "findings": 138,
+          "testable": 138,
+          "replicated": 61
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 38,
+          "testable": 38,
+          "replicated": 13
+        },
+        "subtype": {
+          "findings": 141,
+          "testable": 141,
+          "replicated": 79
+        },
+        "survival": {
+          "findings": 18,
+          "testable": 18,
+          "replicated": 1
+        }
+      }
+    },
+    "scan_corrected": {
+      "findings": 158,
+      "testable_in_replication": 158,
+      "replicated": 76,
+      "replication_rate": 0.481,
+      "by_round": {
+        "1": {
+          "findings": 20,
+          "testable": 20,
+          "replicated": 15
+        },
+        "2": {
+          "findings": 138,
+          "testable": 138,
+          "replicated": 61
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 31,
+          "testable": 31,
+          "replicated": 8
+        },
+        "subtype": {
+          "findings": 115,
+          "testable": 115,
+          "replicated": 67
+        },
+        "survival": {
+          "findings": 12,
+          "testable": 12,
+          "replicated": 1
+        }
+      }
+    },
+    "all_corrected": {
+      "findings": 77,
+      "testable_in_replication": 77,
+      "replicated": 58,
+      "replication_rate": 0.7532,
+      "by_round": {
+        "1": {
+          "findings": 23,
+          "testable": 23,
+          "replicated": 18
+        },
+        "2": {
+          "findings": 54,
+          "testable": 54,
+          "replicated": 40
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 7,
+          "testable": 7,
+          "replicated": 4
+        },
+        "subtype": {
+          "findings": 66,
+          "testable": 66,
+          "replicated": 53
+        },
+        "survival": {
+          "findings": 4,
+          "testable": 4,
+          "replicated": 1
+        }
+      }
+    }
+  },
+  "null_tcga": {
+    "runs": 200,
+    "mean_tests_run": 543.6,
+    "naive": {
+      "mean_findings": 45.76,
+      "median_findings": 45.0,
+      "max_findings": 78,
+      "share_of_runs_with_any_finding": 1.0,
+      "total_findings": 9152,
+      "total_testable": 9092,
+      "total_replicated": 878,
+      "mean_findings_by_outcome_kind": {
+        "subtype": 17.11,
+        "other_trait": 19.98,
+        "survival": 8.68
+      },
+      "total_by_outcome_kind": {
+        "subtype": {
+          "findings": 3422,
+          "replicated": 555
+        },
+        "other_trait": {
+          "findings": 3995,
+          "replicated": 183
+        },
+        "survival": {
+          "findings": 1735,
+          "replicated": 140
+        }
+      },
+      "mean_findings_by_round": {
+        "1": 15.23,
+        "2": 30.53
+      }
+    },
+    "scan_corrected": {
+      "mean_findings": 30.61,
+      "median_findings": 30.0,
+      "max_findings": 56,
+      "share_of_runs_with_any_finding": 1.0,
+      "total_findings": 6123,
+      "total_testable": 6063,
+      "total_replicated": 498,
+      "mean_findings_by_outcome_kind": {
+        "subtype": 10.79,
+        "other_trait": 13.35,
+        "survival": 6.48
+      },
+      "total_by_outcome_kind": {
+        "subtype": {
+          "findings": 2157,
+          "replicated": 314
+        },
+        "other_trait": {
+          "findings": 2670,
+          "replicated": 80
+        },
+        "survival": {
+          "findings": 1296,
+          "replicated": 104
+        }
+      },
+      "mean_findings_by_round": {
+        "1": 0.09,
+        "2": 30.53
+      }
+    },
+    "all_corrected": {
+      "mean_findings": 0.84,
+      "median_findings": 0.0,
+      "max_findings": 8,
+      "share_of_runs_with_any_finding": 0.39,
+      "total_findings": 169,
+      "total_testable": 166,
+      "total_replicated": 17,
+      "mean_findings_by_outcome_kind": {
+        "subtype": 0.07,
+        "other_trait": 0.09,
+        "survival": 0.68
+      },
+      "total_by_outcome_kind": {
+        "subtype": {
+          "findings": 15,
+          "replicated": 1
+        },
+        "other_trait": {
+          "findings": 18,
+          "replicated": 3
+        },
+        "survival": {
+          "findings": 136,
+          "replicated": 13
+        }
+      },
+      "mean_findings_by_round": {
+        "1": 0.11,
+        "2": 0.73
+      }
+    }
+  },
+  "metabric_to_tcga": {
+    "tests_run": 998,
+    "tests_by_round": {
+      "1": 387,
+      "2": 611
+    },
+    "naive": {
+      "findings": 279,
+      "testable_in_replication": 277,
+      "replicated": 92,
+      "replication_rate": 0.3321,
+      "by_round": {
+        "1": {
+          "findings": 85,
+          "testable": 85,
+          "replicated": 32
+        },
+        "2": {
+          "findings": 194,
+          "testable": 192,
+          "replicated": 60
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 61,
+          "testable": 60,
+          "replicated": 13
+        },
+        "subtype": {
+          "findings": 177,
+          "testable": 177,
+          "replicated": 78
+        },
+        "survival": {
+          "findings": 41,
+          "testable": 40,
+          "replicated": 1
+        }
+      }
+    },
+    "scan_corrected": {
+      "findings": 231,
+      "testable_in_replication": 229,
+      "replicated": 78,
+      "replication_rate": 0.3406,
+      "by_round": {
+        "1": {
+          "findings": 37,
+          "testable": 37,
+          "replicated": 18
+        },
+        "2": {
+          "findings": 194,
+          "testable": 192,
+          "replicated": 60
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 45,
+          "testable": 44,
+          "replicated": 10
+        },
+        "subtype": {
+          "findings": 149,
+          "testable": 149,
+          "replicated": 67
+        },
+        "survival": {
+          "findings": 37,
+          "testable": 36,
+          "replicated": 1
+        }
+      }
+    },
+    "all_corrected": {
+      "findings": 139,
+      "testable_in_replication": 138,
+      "replicated": 64,
+      "replication_rate": 0.4638,
+      "by_round": {
+        "1": {
+          "findings": 40,
+          "testable": 40,
+          "replicated": 19
+        },
+        "2": {
+          "findings": 99,
+          "testable": 98,
+          "replicated": 45
+        }
+      },
+      "by_outcome_kind": {
+        "other_trait": {
+          "findings": 23,
+          "testable": 22,
+          "replicated": 6
+        },
+        "subtype": {
+          "findings": 98,
+          "testable": 98,
+          "replicated": 58
+        },
+        "survival": {
+          "findings": 18,
+          "testable": 18,
+          "replicated": 0
+        }
+      }
+    }
+  }
+}

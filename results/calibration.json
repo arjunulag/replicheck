@@ -1,0 +1,174 @@
+{
+  "runs": 50,
+  "expected": {
+    "below_0.05": 0.05,
+    "below_0.01": 0.01,
+    "below_0.001": 0.001
+  },
+  "round1_by_test_type": {
+    "Fisher (yes/no trait)": {
+      "tests": 17200,
+      "below_0.05": 0.0401,
+      "below_0.01": 0.0077,
+      "below_0.001": 0.00087
+    },
+    "log-rank (survival)": {
+      "tests": 2150,
+      "below_0.05": 0.0512,
+      "below_0.01": 0.0135,
+      "below_0.001": 0.00326
+    }
+  },
+  "round1_survival_by_mutated": {
+    "15-29": {
+      "tests": 1050,
+      "below_0.05": 0.061,
+      "below_0.01": 0.0143,
+      "below_0.001": 0.00381
+    },
+    "30-59": {
+      "tests": 600,
+      "below_0.05": 0.04,
+      "below_0.01": 0.0183,
+      "below_0.001": 0.005
+    },
+    "60+": {
+      "tests": 500,
+      "below_0.05": 0.044,
+      "below_0.01": 0.006,
+      "below_0.001": 0.0
+    }
+  },
+  "round2_by_test_type": {
+    "Fisher (yes/no trait)": {
+      "tests": 6643,
+      "below_0.05": 0.1907,
+      "below_0.01": 0.0461,
+      "below_0.001": 0.00587
+    },
+    "log-rank (survival)": {
+      "tests": 1387,
+      "below_0.05": 0.2271,
+      "below_0.01": 0.1161,
+      "below_0.001": 0.03821
+    }
+  },
+  "round2_survival_by_mutated": {
+    "5-14": {
+      "tests": 723,
+      "below_0.05": 0.2241,
+      "below_0.01": 0.1203,
+      "below_0.001": 0.04288
+    },
+    "15-29": {
+      "tests": 451,
+      "below_0.05": 0.2306,
+      "below_0.01": 0.1264,
+      "below_0.001": 0.04213
+    },
+    "30-59": {
+      "tests": 130,
+      "below_0.05": 0.2154,
+      "below_0.01": 0.0769,
+      "below_0.001": 0.01538
+    },
+    "60+": {
+      "tests": 83,
+      "below_0.05": 0.253,
+      "below_0.01": 0.0843,
+      "below_0.001": 0.01205
+    }
+  },
+  "smallest_null_p_values": [
+    {
+      "round": 1,
+      "gene": "TAF1",
+      "outcome": "survival",
+      "subgroup": "all",
+      "n": 1066,
+      "n_mutated": 24,
+      "p": 3.476011183574717e-10
+    },
+    {
+      "round": 2,
+      "gene": "ERBB2",
+      "outcome": "survival",
+      "subgroup": "50_and_over",
+      "n": 775,
+      "n_mutated": 23,
+      "p": 2.4393815346850367e-09
+    },
+    {
+      "round": 2,
+      "gene": "UBR5",
+      "outcome": "survival",
+      "subgroup": "node_negative",
+      "n": 504,
+      "n_mutated": 8,
+      "p": 1.2771374933155605e-08
+    },
+    {
+      "round": 2,
+      "gene": "TAF1",
+      "outcome": "survival",
+      "subgroup": "50_and_over",
+      "n": 775,
+      "n_mutated": 18,
+      "p": 1.464850807889737e-08
+    },
+    {
+      "round": 2,
+      "gene": "DNAH5",
+      "outcome": "survival",
+      "subgroup": "node_positive",
+      "n": 542,
+      "n_mutated": 10,
+      "p": 2.03443772819736e-08
+    },
+    {
+      "round": 2,
+      "gene": "CTCF",
+      "outcome": "survival",
+      "subgroup": "50_and_over",
+      "n": 775,
+      "n_mutated": 15,
+      "p": 3.658084594263252e-08
+    },
+    {
+      "round": 1,
+      "gene": "MAP2K4",
+      "outcome": "survival",
+      "subgroup": "all",
+      "n": 1066,
+      "n_mutated": 42,
+      "p": 3.914251706400665e-08
+    },
+    {
+      "round": 2,
+      "gene": "ARID1A",
+      "outcome": "survival",
+      "subgroup": "basal",
+      "n": 171,
+      "n_mutated": 5,
+      "p": 1.2733145033740894e-07
+    },
+    {
+      "round": 2,
+      "gene": "MAP2K4",
+      "outcome": "survival",
+      "subgroup": "node_positive",
+      "n": 542,
+      "n_mutated": 28,
+      "p": 1.2886954905610558e-07
+    },
+    {
+      "round": 2,
+      "gene": "USH2A",
+      "outcome": "survival",
+      "subgroup": "basal",
+      "n": 171,
+      "n_mutated": 10,
+      "p": 1.6521307069392846e-07
+    }
+  ]
+}
